@@ -1,0 +1,88 @@
+{
+  "address": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "metadata": {
+    "name": "leaderboard",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "submitScore",
+      "discriminator": [
+        156,
+        221,
+        205,
+        69,
+        29,
+        189,
+        45,
+        80
+      ],
+      "accounts": [
+        {
+          "name": "leaderboardEntry",
+          "writable": true
+        },
+        {
+          "name": "player",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "systemProgram",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "score",
+          "type": "u32"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "LeaderboardEntry",
+      "discriminator": [
+        144,
+        240,
+        159,
+        184,
+        31,
+        203,
+        161,
+        110
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "LeaderboardEntry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "score",
+            "type": "u32"
+          },
+          {
+            "name": "timestamp",
+            "type": "i64"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "ScoreNotHigher",
+      "msg": "New score must be higher than current score"
+    }
+  ]
+}
